@@ -1,7 +1,7 @@
-FROM ruby:3.2-slim
+FROM ruby:3.3-slim
 
 # Install dependencies for Chrome, Ferrum, and Cron
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get upgrade -y && apt-get install -y \
     wget \
     gnupg \
     cron \
