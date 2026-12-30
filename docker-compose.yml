@@ -1,19 +1,22 @@
-version: '3'
-
 services:
   sensea:
-    build: .
+    image: ghcr.io/chuckmitchell/sensea_scanner:latest
     container_name: sensea_scanner
     restart: always
     environment:
-      - TZ=America/Halifax # Or your specific timezone
+      - TZ=America/Halifax
       - HEADLESS=true
       - SCAN_TYPE=both
-      # - TARGET_STAFF=Name1,Name2 # Optional: Filter by staff name
     networks:
-      - dinghy_net
+      - proxy_network
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
 
-# The network must exist in the stack or be defined at the bottom
 networks:
-  dinghy_net:
-    external: true # Assuming it's shared, or remove 'external: true' if defined in this stack
+  proxy_network:
+    external: true
