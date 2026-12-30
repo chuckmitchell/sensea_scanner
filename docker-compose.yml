@@ -1,6 +1,7 @@
 services:
   sensea:
     image: ghcr.io/chuckmitchell/sensea_scanner:latest
+    pull_policy: always
     container_name: sensea_scanner
     restart: always
     environment:
